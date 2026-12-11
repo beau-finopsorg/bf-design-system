@@ -23,7 +23,7 @@
   <nav class="bf-wrap bf-nav__in" aria-label="Main">
     <a class="bf-wordmark" href="./">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#c5f24a"/><rect x="6" y="6" width="3" height="12" rx="1.5" fill="#0a0a0b"/><rect x="10.5" y="9" width="3" height="9" rx="1.5" fill="#0a0a0b"/><rect x="15" y="12" width="3" height="6" rx="1.5" fill="#0a0a0b"/></svg>
-      repo-name <span>unofficial</span>
+      <span class="bf-wordmark__name">repo-name</span> <span>unofficial</span>
     </a>
     <span class="bf-nav__title">Doc template</span>
     <ul class="bf-nav__links">
@@ -77,6 +77,7 @@
 
     <article class="bf-prose">
       <p>Prose is set at 17 pixels with a generous line height, at a measure of 760 pixels or less. Links use the section accent, <a href="#">like this one</a>. Inline code such as <code>.bf-prose</code> sits on a quiet tint. Footnote references look like this.<sup id="fnref-1"><a href="#fn-1">1</a></sup></p>
+      <p>Long strings wrap instead of widening the page: <a href="https://github.com/beau-finopsorg/bf-design-system/blob/main/README.md#8-migrating-an-existing-page">https://github.com/beau-finopsorg/bf-design-system/blob/main/README.md#8-migrating-an-existing-page</a> and <code>AnExtremelyLongIdentifierWithoutAnyNaturalBreakPointsAtAll</code>. Hover or focus <span class="bf-tip"><a href="#status">this term</a><span class="bf-tooltip" role="tooltip">A CSS-only tooltip. Hidden tooltips are display: none.</span></span> for a tooltip.</p>
 
       <h2 id="prose">Prose</h2>
       <p>Headings carry the structure. Use <code>h2</code> for sections and <code>h3</code> for subsections, in order, and give each an <code>id</code> so the on-this-page list can link to it.</p>
@@ -127,6 +128,7 @@
 
       <h2 id="status">Status chips and badges</h2>
       <p><span class="bf-status bf-status--ok">Aligned</span> <span class="bf-status bf-status--warn">Partially aligned</span> <span class="bf-status bf-status--bad">Not yet aligned</span> <span class="bf-status bf-status--info">Preview</span> <span class="bf-status bf-status--neutral">Not evaluated</span></p>
+      <p><label class="bf-switch"><input type="checkbox" role="switch" checked><span>Switch</span></label></p>
       <p><span class="bf-status bf-status--ok bf-status--dot">Ratified</span> <span class="bf-badge bf-badge--warn">Draft</span> <span class="bf-badge bf-badge--neutral">Archived</span></p>
 
       <h2 id="tables">Tables</h2>
@@ -157,6 +159,7 @@
         <li><span>Pages</span><b>48</b><small>Placeholder value</small></li>
         <li><span>Sections</span><b>10</b><small>Placeholder value</small></li>
         <li><span>Updated</span><b>Dec 2026</b><small>Placeholder value</small></li>
+        <li><span>Status</span><b style="font-size:1rem;margin-top:8px"><span class="bf-status bf-status--warn bf-status--wrap bf-status--dot">Partially aligned, pending review</span></b><small>Wrapping chip</small></li>
       </ul>
       <h3 id="steps">Steps</h3>
       <ol class="bf-steps">

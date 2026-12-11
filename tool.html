@@ -23,7 +23,7 @@
   <nav class="bf-wrap bf-nav__in" aria-label="Main">
     <a class="bf-wordmark" href="./">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#c5f24a"/><rect x="6" y="6" width="3" height="12" rx="1.5" fill="#0a0a0b"/><rect x="10.5" y="9" width="3" height="9" rx="1.5" fill="#0a0a0b"/><rect x="15" y="12" width="3" height="6" rx="1.5" fill="#0a0a0b"/></svg>
-      repo-name <span>unofficial</span>
+      <span class="bf-wordmark__name">repo-name</span> <span>unofficial</span>
     </a>
     <span class="bf-nav__title">Tool template</span>
     <ul class="bf-nav__links">
@@ -34,7 +34,7 @@
   </nav>
 </header>
 
-<main id="main" class="bf-light bf-tool">
+<main id="main" class="bf-light bf-tool bf-tool--fill">
   <div class="bf-toolbar" role="toolbar" aria-label="Filters">
     <label class="bf-field"><span>Search</span><input class="bf-input" type="search" placeholder="Filter rows"></label>
     <label class="bf-field"><span>Version</span>
@@ -56,20 +56,20 @@
       <li class="bf-cat-7"><i></i>Category 7</li><li class="bf-cat-8"><i></i>Other</li>
     </ul>
     <h2 class="bf-panel__title" style="margin-top:24px">Options</h2>
-    <p style="margin:10px 0 0"><label><input type="checkbox" checked> Show deprecated</label></p>
-    <p style="margin:6px 0 0"><label><input type="checkbox"> Compact rows</label></p>
+    <p style="margin:12px 0 0"><label class="bf-switch"><input type="checkbox" role="switch" checked><span>Show deprecated</span></label></p>
+    <p style="margin:10px 0 0"><label class="bf-switch"><input type="checkbox" role="switch"><span>Compact rows</span></label></p>
   </aside>
 
   <div class="bf-tool__main">
     <div class="bf-table-wrap" style="max-height:420px">
-      <table class="bf-table bf-table--compact bf-table--sticky">
-        <thead><tr><th>Name</th><th>Category</th><th>Level</th><th class="bf-num">Since</th><th>Change</th></tr></thead>
+      <table class="bf-table bf-table--compact bf-table--sticky bf-table--sticky-col">
+        <thead><tr><th>Name</th><th>Category</th><th>Level</th><th class="bf-num">Since</th><th>Change</th><th>Notes</th><th>Owner</th><th>Source</th></tr></thead>
         <tbody>
-          <tr><td class="bf-mono">ExampleColumnA</td><td style="white-space:nowrap"><span class="bf-cat-1" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Category 1</td><td class="bf-cell--ok">Mandatory</td><td class="bf-num">1.0</td><td><span class="bf-diff-add">added text</span></td></tr>
-          <tr><td class="bf-mono">ExampleColumnB</td><td style="white-space:nowrap"><span class="bf-cat-2" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Category 2</td><td class="bf-cell--warn">Conditional</td><td class="bf-num">1.1</td><td><span class="bf-diff-del">removed text</span></td></tr>
-          <tr><td class="bf-mono">ExampleColumnC</td><td style="white-space:nowrap"><span class="bf-cat-3" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Category 3</td><td class="bf-cell--info">Recommended</td><td class="bf-num">1.0</td><td>None</td></tr>
-          <tr><td class="bf-mono">ExampleColumnD</td><td style="white-space:nowrap"><span class="bf-cat-8" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Other</td><td class="bf-cell--bad">Deprecated</td><td class="bf-num">1.0</td><td>None</td></tr>
-          <tr><td class="bf-mono">ExampleColumnE</td><td style="white-space:nowrap"><span class="bf-cat-4" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Category 4</td><td class="bf-cell--neutral">Not evaluated</td><td class="bf-num">1.1</td><td>None</td></tr>
+          <tr><td class="bf-mono"><span class="bf-tip"><span tabindex="0">ExampleColumnA</span><span class="bf-tooltip" role="tooltip">A tooltip from .bf-tip. Hover or focus the name. On phones it pins to the screen margins.</span></span></td><td style="white-space:nowrap"><span class="bf-cat-1" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Category 1</td><td class="bf-cell--ok">Mandatory</td><td class="bf-num">1.0</td><td><span class="bf-diff-add">added text</span></td><td style="white-space:nowrap">Placeholder note text</td><td>Placeholder</td><td class="bf-mono">example-source</td></tr>
+          <tr><td class="bf-mono">ExampleColumnB</td><td style="white-space:nowrap"><span class="bf-cat-2" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Category 2</td><td class="bf-cell--warn">Conditional</td><td class="bf-num">1.1</td><td><span class="bf-diff-del">removed text</span></td><td style="white-space:nowrap">Placeholder note text</td><td>Placeholder</td><td class="bf-mono">example-source</td></tr>
+          <tr><td class="bf-mono">ExampleColumnC</td><td style="white-space:nowrap"><span class="bf-cat-3" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Category 3</td><td class="bf-cell--info">Recommended</td><td class="bf-num">1.0</td><td>None</td><td style="white-space:nowrap">Placeholder note text</td><td>Placeholder</td><td class="bf-mono">example-source</td></tr>
+          <tr><td class="bf-mono">ExampleColumnD</td><td style="white-space:nowrap"><span class="bf-cat-8" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Other</td><td class="bf-cell--bad">Deprecated</td><td class="bf-num">1.0</td><td>None</td><td style="white-space:nowrap">Placeholder note text</td><td>Placeholder</td><td class="bf-mono">example-source</td></tr>
+          <tr><td class="bf-mono">ExampleColumnE</td><td style="white-space:nowrap"><span class="bf-cat-4" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Category 4</td><td class="bf-cell--neutral">Not evaluated</td><td class="bf-num">1.1</td><td>None</td><td style="white-space:nowrap">Placeholder note text</td><td>Placeholder</td><td class="bf-mono">example-source</td></tr>
         </tbody>
       </table>
     </div>
