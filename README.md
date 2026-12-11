@@ -2,7 +2,10 @@
 
 This is the visual system for public pages in the `beau-finopsorg` GitHub repos. Hand this file to any agent or contributor who builds or restyles one of those pages. If this file and `bf.css` disagree, `bf.css` wins.
 
-This private repo is the source of truth. Change the system here, then copy the files into each page's repo.
+This repo is the source of truth. Change the system here, then copy the files into each page's repo.
+
+- Live template: https://beau-finopsorg.github.io/bf-design-system/
+- Source: https://github.com/beau-finopsorg/bf-design-system
 
 | File | What it is |
 |---|---|
@@ -25,9 +28,9 @@ Reference implementation: the focus-tools homepage, https://beau-finopsorg.githu
 
 ## 2. Adopt it
 
-Copy `bf.css` and `bf.js` into the page's repo (for example `design/`), then start from a copy of `index.html`. Always vendor the files: this repo is private, so pages cannot load files from it, and a copy means one change can't break every page at once. Keep the version comment at the top of each file.
+Copy `bf.css` and `bf.js` into the page's repo (for example `design/`), then start from a copy of `index.html`. Copy the files rather than linking to them here, so one change can't break every page at once. Keep the version comment at the top of each file.
 
-An agent working in another repo needs either read access to this repo (`gh repo clone beau-finopsorg/bf-design-system`) or this README, `bf.css`, `bf.js`, and `index.html` pasted into its context.
+An agent working in another repo can get everything with `git clone https://github.com/beau-finopsorg/bf-design-system`, or by reading this README and the files from the links above.
 
 Every page's `<head>` needs these three lines, in this order:
 
@@ -152,3 +155,7 @@ Limits: one pinned section per page, one hero field, and a parallax speed of 0.4
 - [ ] Checked with reduced motion on and with JavaScript off
 - [ ] Keyboard: skip link first, visible focus on every link and button
 - [ ] No console errors
+
+## License
+
+MIT. See [LICENSE](LICENSE).

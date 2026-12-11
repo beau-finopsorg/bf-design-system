@@ -1,7 +1,7 @@
 /* bf.css: beau-finopsorg design system, v1.0.
    Tokens, layout, components, and motion hooks for public beau-finopsorg pages.
    Pair with bf.js for parallax, pinning, panning, and reveals.
-   Source: github.com/beau-finopsorg/bf-design-system (private). Docs: README.md there. */
+   Source: github.com/beau-finopsorg/bf-design-system. Docs: README.md there. MIT license. */
 
 /* ------------------------------------------------------------------ tokens */
 :root {
