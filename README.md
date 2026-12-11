@@ -303,6 +303,7 @@ Limits: one pinned section per page, one hero field, and a parallax speed of 0.4
 - [ ] Nav at 390 px: wordmark and the first kept link both visible and unclipped, no fade unless the links overflow
 - [ ] Every `z-index` uses a `--bf-z-*` token; full-viewport tools still show the footer below the tool
 
-## License
+## Licenses
 
-MIT. See [LICENSE](LICENSE).
+- Code, CSS, and HTML/JS: [MIT](LICENSE), Copyright (c) 2026 Beau Nelford.
+- Written documentation: [CC BY 4.0](LICENSE-DOCS). See [LICENSE-NOTES.md](LICENSE-NOTES.md).
