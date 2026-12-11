@@ -1,4 +1,4 @@
-# beau-finopsorg design system (bf), v1.0
+# beau-finopsorg design system (bf), v1.1
 
 This is the visual system for public pages in the `beau-finopsorg` GitHub repos. Hand this file to any agent or contributor who builds or restyles one of those pages. If this file and `bf.css` disagree, `bf.css` wins.
 
@@ -12,6 +12,8 @@ This repo is the source of truth. Change the system here, then copy the files in
 | `bf.css` | Tokens, section themes, and components |
 | `bf.js` | Reveal, parallax, pin, pan, and hero field. No dependencies. |
 | `index.html` | Starter template with every component on one page. Open it in a browser to see the system. |
+| `doc.html` | Reading-page template (v1.1): side nav, on-this-page, prose, callouts, status, tables, steps, and pager. |
+| `tool.html` | Tool-page template (v1.1): toolbar, filters, segmented buttons, dense tables, status cells, drawer, and categorical marks. |
 | `assets/` | Sample screenshots used by the template. Replace them with your own. |
 
 Reference implementation: the focus-tools homepage, https://beau-finopsorg.github.io/focus-tools/.
@@ -47,7 +49,7 @@ The first line lets reveal animations hide content only when JavaScript is runni
 Pages alternate dark and light full-width sections, the way a product launch page does. A typical page:
 
 1. `a.bf-skip`, then `aside.bf-notice` (required)
-2. `header.bf-nav` with `.bf-wordmark` and up to five links (`li.bf-keep` stays visible on phones)
+2. `header.bf-nav` with `.bf-wordmark` and up to five links. See the phone nav rule under **Wordmark and nav** in section 5.
 3. Hero: `section.bf-dark.bf-hero`, with an optional `canvas[data-bf-field]` background
 4. Proof: `section.bf-dark.bf-section--tight` with `.bf-stats`
 5. One section per tool or idea, alternating `.bf-light`, `.bf-alt`, and `.bf-dark`. Each opens with eyebrow, headline, lede, and actions, then shows a product shot
@@ -56,6 +58,8 @@ Pages alternate dark and light full-width sections, the way a product launch pag
 8. `footer.bf-footer` with the unofficial statement, licenses, and links
 
 Every section needs exactly one theme class: `.bf-dark`, `.bf-light`, or `.bf-alt`. Components read theme variables (`--bf-fg`, `--bf-fg-2`, `--bf-line`, `--bf-card`, `--bf-accent-fg`), so the same markup works on any theme.
+
+The light set of theme variables is also defined on `:root` (v1.1), so elements outside any section, such as JS-appended tooltips and panels, inherit working values, and scripts can read them with `getComputedStyle(document.documentElement)`. `:root` does not paint a background; only the section classes do.
 
 ## 4. Tokens
 
@@ -87,6 +91,18 @@ Type is the system stack (SF Pro on Apple devices, Segoe UI or Roboto elsewhere)
 
 Headlines are tight (negative letter spacing, line height near 1) and short. Prefer two or three short lines broken with `<br>` over one long line. Use `.bf-sheen` on at most one hero phrase.
 
+**Stacking (v1.1).** Use these tokens for every `z-index`, including page-owned layers, so drawers, tooltips, and the nav stack the same way on every page:
+
+| Token | Value | Layer |
+|---|---|---|
+| `--bf-z-sticky` | 10 | Sticky table headers and columns inside content |
+| `--bf-z-nav` | 50 | `.bf-nav` |
+| `--bf-z-notice` | 60 | `.bf-notice` |
+| `--bf-z-scrim` | 65 | `.bf-scrim` behind an open drawer |
+| `--bf-z-drawer` | 70 | `.bf-drawer` and any page-owned side panel or dialog |
+| `--bf-z-tooltip` | 80 | `.bf-tooltip` and popovers |
+| `--bf-z-skip` | 100 | `.bf-skip` |
+
 Spacing: `--bf-gutter` (16 to 40 px) on the sides, `--bf-section` (88 to 180 px) between sections, `--bf-wide` 1240 px maximum content width, `--bf-text` 760 px for reading. Radii: 10, 18, 28 px.
 
 ## 5. Components
@@ -116,13 +132,139 @@ Each snippet assumes it sits inside a themed section and `.bf-wrap`.
 
 **Chips:** `ul.bf-chips > li > a.bf-chip`, with an optional `span.bf-dot` and `small` for the file type. Use them for downloads and version lists.
 
-**Cards:** `ul.bf-cards > li > a.bf-card > b + span`. Use them for link lists of three or more items.
+**Cards:** `ul.bf-cards > li > a.bf-card > b + span`. The grid uses `auto-fit` (v1.1), so two cards fill the row instead of leaving empty columns. Use cards for link lists of two or more items.
 
 **Callout:** `div.bf-callout > span.bf-badge + p`. Use it for one dated announcement at a time.
 
-**Wordmark:** `a.bf-wordmark` holding an inline SVG mark, the repo name, and `<span>unofficial</span>`. The mark is a lime rounded square with three ink bars. Keep "unofficial" in the wordmark.
+**Wordmark and nav:** `a.bf-wordmark` holding an inline SVG mark, the repo name, and `<span>unofficial</span>`. The mark is a lime rounded square with three ink bars. Keep "unofficial" in the wordmark. Wrap the repo name in `span.bf-wordmark__name` (v1.1) so it can truncate with an ellipsis on narrow phones; without it the wordmark never shrinks.
 
-## 6. Motion
+The nav is opaque dark chrome on every page, including pages whose `<body>` or first section is light. Phone rule (v1.1):
+
+- **760 px and under:** only `li.bf-keep` links show. If they don't fit, they scroll sideways, and bf.js adds `.is-overflowing`, which fades the right edge. There is no fade when they fit.
+- **480 px and under:** only the first `li.bf-keep` shows, and it is never clipped. Put the one link a phone visitor needs first, usually the repo or the main tool, and mark later links `bf-keep` only if they should show between 481 and 760 px.
+
+## 6. Doc layer (v1.1)
+
+For reading pages: explainers, reports, and guides. Start from `doc.html`. Prose sections default to `.bf-light`; the same markup works on `.bf-alt` and `.bf-dark`.
+
+**Page shell**
+
+```html
+<header class="bf-nav bf-nav--compact">...<span class="bf-nav__title">Page title</span>...</header>
+<div class="bf-light">
+  <div class="bf-doc">
+    <details class="bf-sidenav" open><summary>Contents</summary><div class="bf-sidenav__body">...</div></details>
+    <main id="main" class="bf-doc__main">
+      <header class="bf-doc__head">crumbs, eyebrow, h1.bf-doc__title, p.bf-lede, dl.bf-meta</header>
+      <article class="bf-prose">...</article>
+      <nav class="bf-pager">...</nav>
+    </main>
+    <nav class="bf-toc" aria-label="On this page"><b>On this page</b><ol>...</ol></nav>
+  </div>
+</div>
+```
+
+- `.bf-nav--compact` spans the full width and adds `.bf-nav__title` (hidden under 560 px).
+- `.bf-doc` is a grid. The side nav column appears at 1000 px and the on-this-page column at 1280 px; both are optional. The article never exceeds `--bf-text`. Browsers without `:has()` get a single column, which is still complete.
+- `details.bf-sidenav` ships `open`. bf.js closes it under 1000 px; without JS it stays open above the article. Group labels are `h2` inside it; mark the current page with `aria-current="page"`.
+- `.bf-toc` lists the article's `h2` and `h3` ids. bf.js marks the section in view with `aria-current="location"`. Add `.bf-toc--inline` to show it inside the article at every width.
+
+**Prose:** `.bf-prose` styles plain HTML: `h2` to `h4`, paragraphs, lists, `dl`, `blockquote`, inline `code`, `pre`, `kbd`, `hr`, `figure` and `figcaption`, `ins` and `del`, footnote `sup` links, and bare tables (which scroll sideways instead of widening the page). Put footnotes in `section.bf-footnotes`. Headings get a scroll margin for the sticky nav. Long unbreakable strings, such as bare URLs and identifiers in links, inline `code`, and `.bf-mono`, wrap anywhere instead of widening the page; `pre` blocks still scroll.
+
+**Doc components**
+
+| Component | Markup |
+|---|---|
+| Breadcrumb | `nav.bf-crumbs > ol > li` |
+| Meta strip | `dl.bf-meta > div > dt + dd` for version, date, and run date |
+| Callouts | `.bf-callout` plus `--note`, `--warn`, `--ok`, `--bad`, or `--status`; block content in `.bf-callout__body` with an optional `b.bf-callout__title` |
+| Status chip | `span.bf-status` plus `--ok`, `--warn`, `--bad`, `--info`, or `--neutral`; add `--dot` for a leading dot and `--wrap` to let the text break onto more lines in narrow cards and cells |
+| Badge variants | `.bf-badge--ok`, `--warn`, `--bad`, `--info`, `--neutral` (plain `.bf-badge` stays lime) |
+| KPI cards | `ul.bf-kpis > li > span + b + small`, a compact stat row for inside an article |
+| Steps | `ol.bf-steps > li` |
+| Split | `div.bf-split` with two or more children, such as a `--bad` and an `--ok` callout for before and after |
+| Panel | `div.bf-panel > .bf-panel__head (h4.bf-panel__title) + .bf-panel__body + .bf-panel__foot`, for a small interactive model |
+| Pager | `nav.bf-pager > a.bf-pager__prev, a.bf-pager__next`, each with `small` and `b` |
+
+Status text and tints come from theme variables (`--bf-ok-fg` and `--bf-ok-bg`, and the same for warn, bad, info, and neutral), so every pair passes 4.5:1 on light and dark. Status color still means status; never use it as decoration.
+
+## 7. Tool layer (v1.1)
+
+For dense interactive pages: schema maps, compare tools, graphs, and dashboards. Start from `tool.html`.
+
+| Component | Markup |
+|---|---|
+| Shell | `main.bf-tool > .bf-toolbar + aside.bf-tool__side + .bf-tool__main`. The side panel sits left at 960 px and above, and stacks on phones. |
+| Toolbar | `.bf-toolbar` with `.bf-field` groups and an optional `.bf-toolbar__spacer` |
+| Field | `label.bf-field > span + control` |
+| Input and select | `.bf-input`, `.bf-select`. Checkboxes, radios, and ranges take the accent through `accent-color`. |
+| Segmented buttons | `.bf-seg > button`, state in `aria-pressed`. Add `data-bf-seg` and bf.js manages the state and fires a `bf:seg` event; leave it off if the page's own script does. |
+| Tables | `.bf-table-wrap > table.bf-table`, plus `--compact`, `--sticky` (header sticks inside a wrap with a `max-height`), `--sticky-col` (first column stays put while a wide table scrolls sideways; combine with `--sticky` for a fixed corner), and `--zebra`. `.bf-num` right-aligns figures; `.bf-mono` for identifiers. |
+| Status cells | `.bf-cell--ok`, `--warn`, `--bad`, `--info`, `--neutral` for heat grids and RAG tables |
+| Diff marks | `.bf-diff-add`, `.bf-diff-del` |
+| Drawer | `aside.bf-drawer#id` with `.bf-drawer__head` and `.bf-drawer__body`. Open with `[data-bf-drawer-open="id"]`, close with `[data-bf-drawer-close]` or Escape; bf.js adds the scrim and moves focus. |
+| Switch | `label.bf-switch > input[type=checkbox][role=switch] + span`. A native checkbox, so keyboard, forms, and `change` events work as usual. Falls back to a plain checkbox in forced-colors mode. |
+| Tooltip | `.bf-tooltip` with `role="tooltip"`. CSS-only: wrap a focusable trigger and the tip in `span.bf-tip` for hover and focus. Scripted: append it anywhere, set `left` and `top`, and toggle `.is-open`; add `--interactive` if it holds links. Hidden tooltips are `display: none`, so they never cause overflow, and at 560 px and under an open tooltip pins to the screen margins at the bottom. |
+| Categorical marks | `--bf-cat-1` to `--bf-cat-8`. `.bf-cat-N` sets `--bf-c` for `fill`, `stroke`, or `background`. `ul.bf-key > li.bf-cat-N > i` is the legend. |
+
+**Full-viewport tools.** Add `.bf-tool--fill` to `main.bf-tool` when the tool should fill the screen and scroll inside its panes, as a map or graph does. At 960 px and up it is exactly the viewport height minus the nav (minimum 480 px); the main pane and side panel scroll on their own. The notice scrolls away above it, and the required `.bf-footer` follows below it, so a visitor reaches the footer by scrolling the page past the tool. Don't fix the footer to the screen or hide it. Under 960 px the tool returns to normal page flow.
+
+Categorical colors are for marks (fills, strokes, swatches), not text. Each passes the 3:1 non-text contrast minimum on paper, mist, black, and graphite, so one set works on light and dark canvases. Label marks with text in `--bf-fg`, and never rely on color alone: pair it with a legend, a label, or a shape. `--bf-cat-8` is a neutral gray for "other."
+
+| Token | Value | Paper | Mist | Black | Graphite |
+|---|---|---|---|---|---|
+| `--bf-cat-1` | `#4a7fd9` | 3.81 | 3.51 | 5.02 | 4.27 |
+| `--bf-cat-2` | `#b07d00` | 3.51 | 3.24 | 5.45 | 4.63 |
+| `--bf-cat-3` | `#1f9a8a` | 3.35 | 3.10 | 5.70 | 4.85 |
+| `--bf-cat-4` | `#a35bc8` | 4.15 | 3.83 | 4.61 | 3.92 |
+| `--bf-cat-5` | `#c45a2c` | 4.19 | 3.86 | 4.57 | 3.89 |
+| `--bf-cat-6` | `#cc4b7c` | 4.17 | 3.85 | 4.58 | 3.90 |
+| `--bf-cat-7` | `#6b8f1d` | 3.64 | 3.36 | 5.25 | 4.47 |
+| `--bf-cat-8` | `#7c7c84` | 4.00 | 3.69 | 4.78 | 4.07 |
+
+## 8. Migrating an existing page
+
+1. **Drop** web font links (IBM Plex, Source Code Pro), FOCUS and Foundation logos and favicons, every ™, copyright lines for the specification's publisher, the old yellow unofficial banner, and the page's own header, nav, and footer styles.
+2. **Add** the three head lines, the skip link, `.bf-notice`, `.bf-nav--compact`, and `.bf-footer`.
+3. **Replace** legacy patterns:
+
+   | Legacy | bf |
+   |---|---|
+   | `site-header`, `hbrand` | `bf-nav bf-nav--compact`, `bf-wordmark` |
+   | `unofficial-banner`, `unofficial-footer` | `bf-notice`, `bf-footer` |
+   | `site-layout`, `site-leftnav`, `site-content`, `site-toc` | `bf-doc`, `details.bf-sidenav`, `bf-doc__main`, `bf-toc` |
+   | `doc-eyebrow`, `doc-title`, `doc-lede` | `bf-eyebrow`, `bf-doc__title`, `bf-lede` in `bf-doc__head` |
+   | `callout`, `callout warn`, `callout good` | `bf-callout--note`, `--warn`, `--ok` |
+   | quoted rule text in a callout | `blockquote` in `.bf-prose` |
+   | `status-chip`, `pill` | `bf-status` with a variant |
+   | `kpi`, `kpi-label`, `kpi-val`, `kpi-sub` | `bf-kpis > li > span, b, small` |
+   | `toy`, `toy-head`, `toy-title`, `toy-body`, `toy-foot` | `bf-panel`, `__head`, `__title`, `__body`, `__foot` |
+   | `seg` with `aria-pressed` | `bf-seg` (same markup) |
+   | `steps` | `bf-steps` |
+   | `pain` and `gain` pairs | `bf-split` with `bf-callout--bad` and `--ok` |
+   | `idx-card`, `colcard` | `bf-card` |
+   | RAG cells (`cell g`, `cell a`, `cell r`) | `bf-cell--ok`, `--warn`, `--bad` |
+   | diff colors in compare tools | `bf-diff-add`, `bf-diff-del` |
+   | `reveal` on prose sections | remove; reveal headlines and shots only |
+
+4. **Map the palette** to tokens, never to new hex values:
+
+   | Legacy color | bf token |
+   |---|---|
+   | FOCUS purple and its dark shade, used as the accent | `var(--bf-accent-fg)` (moss on light, lime on dark) |
+   | purple tint backgrounds | `var(--bf-code-bg)`, or `var(--bf-info-bg)` for a highlight |
+   | greens for good or present | `--bf-ok-fg`, `--bf-ok-bg` |
+   | oranges and ambers for caution | `--bf-warn-fg`, `--bf-warn-bg` |
+   | reds for missing or wrong | `--bf-bad-fg`, `--bf-bad-bg` |
+   | slate and navy headings or bars | `--bf-ink` on light, `--bf-night` or `.bf-dark` for dark bars |
+   | translucent ink and line tokens | `--bf-fg`, `--bf-fg-2`, `--bf-line` |
+   | dark canvases | `.bf-dark` (`--bf-black`, `--bf-graphite`) |
+   | per-category colors in maps and graphs | `--bf-cat-1` to `--bf-cat-8`, in a fixed order documented on the page |
+
+5. **Delete local patches** that v1.1 now covers: wrapping rules for long URLs or identifiers in prose, `white-space` overrides on status chips, hand-rolled sticky first columns, phone nav fixes (wordmark shrinking, hiding a second kept link, removing the nav fade), an opaque or light-page override for `.bf-nav`, theme variables copied onto `:root` or `body`, `auto-fit` overrides on `.bf-cards`, custom toggle and tooltip styles, and raw `z-index` numbers (use the `--bf-z-*` tokens).
+6. **Check** with the checklist below. Every number on the page still needs to match its source after the restyle.
+
+## 9. Motion
 
 `bf.js` turns attributes into scroll-linked CSS variables. CSS does the movement, so every effect has a still fallback.
 
@@ -133,18 +275,20 @@ Each snippet assumes it sits inside a themed section and `.bf-wrap`.
 | `data-bf-parallax` | Drifts against the scroll. Set the strength with `style="--bf-speed:.2"` (0.1 to 0.4). |
 | `data-bf-pin` | A tall track (`--bf-pin-length`, default 260vh) whose `.bf-pin__stage` sticks while `--bf-p` runs 0 to 1. |
 | `data-bf-pan` | Inside a pin, slides a wide image (or `.bf-pan__track`) fully across. Add `.bf-progress > i` for a progress bar. |
+| `details.bf-sidenav`, `.bf-toc`, `[data-bf-seg]`, `[data-bf-drawer-open]` | Doc and tool helpers (v1.1). See sections 6 and 7. |
+| `.bf-nav__links` | Gains `.is-overflowing` only when its links do not fit, which turns on the edge fade (v1.1). |
 | `canvas[data-bf-field]` | Hero background of drifting monospace words from `data-words="A,B,C"`. Use the project's own vocabulary, such as column names or commands. |
 
 Limits: one pinned section per page, one hero field, and a parallax speed of 0.4 at most. Reveal headlines and shots, not body paragraphs. Under reduced motion, pins collapse to normal flow, pans become horizontally scrollable, and nothing moves.
 
-## 7. Writing
+## 10. Writing
 
 - Headlines make one claim in a few words ("The whole specification. One sheet."). Ledes say plainly what the tool does and for whom.
 - Use sentence case, Chicago style, and no em dashes.
 - State limits next to the claim they limit, such as "Covers 1.0 through 1.4" under the spec compare shot.
 - Don't use superlatives you can't prove, and don't imply endorsement by the FOCUS project or the FinOps Foundation.
 
-## 8. Checklist before publishing
+## 11. Checklist before publishing
 
 - [ ] Notice bar and footer statement present
 - [ ] No official logos, marks, or FOCUS brand colors used as branding
@@ -155,6 +299,9 @@ Limits: one pinned section per page, one hero field, and a parallax speed of 0.4
 - [ ] Checked with reduced motion on and with JavaScript off
 - [ ] Keyboard: skip link first, visible focus on every link and button
 - [ ] No console errors
+- [ ] Doc and tool pages: side nav usable on phones, tables scroll inside their wrap, drawer closes with Escape
+- [ ] Nav at 390 px: wordmark and the first kept link both visible and unclipped, no fade unless the links overflow
+- [ ] Every `z-index` uses a `--bf-z-*` token; full-viewport tools still show the footer below the tool
 
 ## License
 

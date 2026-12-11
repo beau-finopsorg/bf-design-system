@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- bf tool template v1.1. Copy with bf.css and bf.js; see README.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool template | beau-finopsorg (unofficial)</title>
+<meta name="description" content="The bf tool layer: toolbar, filters, dense tables, side panel, drawer, and categorical marks for interactive pages.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23c5f24a'/%3E%3Crect x='6' y='6' width='3' height='12' rx='1.5' fill='%230a0a0b'/%3E%3Crect x='10.5' y='9' width='3' height='9' rx='1.5' fill='%230a0a0b'/%3E%3Crect x='15' y='12' width='3' height='6' rx='1.5' fill='%230a0a0b'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('bf-js')</script>
+<link rel="stylesheet" href="bf.css">
+<script src="bf.js" defer></script>
+</head>
+<body>
+<a class="bf-skip" href="#main">Skip to content</a>
+
+<aside class="bf-notice" role="note" aria-label="Unofficial project notice">
+  <b>Unofficial community project.</b> A personal and community project by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. If a tool and the specification disagree, the specification is right.
+</aside>
+
+<header class="bf-nav bf-nav--compact">
+  <nav class="bf-wrap bf-nav__in" aria-label="Main">
+    <a class="bf-wordmark" href="./">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#c5f24a"/><rect x="6" y="6" width="3" height="12" rx="1.5" fill="#0a0a0b"/><rect x="10.5" y="9" width="3" height="9" rx="1.5" fill="#0a0a0b"/><rect x="15" y="12" width="3" height="6" rx="1.5" fill="#0a0a0b"/></svg>
+      <span class="bf-wordmark__name">repo-name</span> <span>unofficial</span>
+    </a>
+    <span class="bf-nav__title">Tool template</span>
+    <ul class="bf-nav__links">
+      <li class="bf-keep"><a href="doc.html">Doc</a></li>
+      <li class="bf-keep"><a href="tool.html">Tool</a></li>
+      <li><a href="./">Launch page</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="bf-light bf-tool bf-tool--fill">
+  <div class="bf-toolbar" role="toolbar" aria-label="Filters">
+    <label class="bf-field"><span>Search</span><input class="bf-input" type="search" placeholder="Filter rows"></label>
+    <label class="bf-field"><span>Version</span>
+      <select class="bf-select"><option>1.1</option><option>1.0</option></select>
+    </label>
+    <div class="bf-field"><span id="view-l">View</span>
+      <div class="bf-seg" data-bf-seg aria-labelledby="view-l"><button type="button" aria-pressed="true">Table</button><button type="button">Graph</button></div>
+    </div>
+    <span class="bf-toolbar__spacer"></span>
+    <button class="bf-btn bf-btn--sm bf-btn--ghost" type="button" data-bf-drawer-open="detail" aria-controls="detail" aria-expanded="false">Details</button>
+  </div>
+
+  <aside class="bf-tool__side" aria-label="Legend and options">
+    <h2 class="bf-panel__title">Categories</h2>
+    <ul class="bf-key" style="margin-top:12px">
+      <li class="bf-cat-1"><i></i>Category 1</li><li class="bf-cat-2"><i></i>Category 2</li>
+      <li class="bf-cat-3"><i></i>Category 3</li><li class="bf-cat-4"><i></i>Category 4</li>
+      <li class="bf-cat-5"><i></i>Category 5</li><li class="bf-cat-6"><i></i>Category 6</li>
+      <li class="bf-cat-7"><i></i>Category 7</li><li class="bf-cat-8"><i></i>Other</li>
+    </ul>
+    <h2 class="bf-panel__title" style="margin-top:24px">Options</h2>
+    <p style="margin:12px 0 0"><label class="bf-switch"><input type="checkbox" role="switch" checked><span>Show deprecated</span></label></p>
+    <p style="margin:10px 0 0"><label class="bf-switch"><input type="checkbox" role="switch"><span>Compact rows</span></label></p>
+  </aside>
+
+  <div class="bf-tool__main">
+    <div class="bf-table-wrap" style="max-height:420px">
+      <table class="bf-table bf-table--compact bf-table--sticky bf-table--sticky-col">
+        <thead><tr><th>Name</th><th>Category</th><th>Level</th><th class="bf-num">Since</th><th>Change</th><th>Notes</th><th>Owner</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td class="bf-mono"><span class="bf-tip"><span tabindex="0">ExampleColumnA</span><span class="bf-tooltip" role="tooltip">A tooltip from .bf-tip. Hover or focus the name. On phones it pins to the screen margins.</span></span></td><td style="white-space:nowrap"><span class="bf-cat-1" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Category 1</td><td class="bf-cell--ok">Mandatory</td><td class="bf-num">1.0</td><td><span class="bf-diff-add">added text</span></td><td style="white-space:nowrap">Placeholder note text</td><td>Placeholder</td><td class="bf-mono">example-source</td></tr>
+          <tr><td class="bf-mono">ExampleColumnB</td><td style="white-space:nowrap"><span class="bf-cat-2" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Category 2</td><td class="bf-cell--warn">Conditional</td><td class="bf-num">1.1</td><td><span class="bf-diff-del">removed text</span></td><td style="white-space:nowrap">Placeholder note text</td><td>Placeholder</td><td class="bf-mono">example-source</td></tr>
+          <tr><td class="bf-mono">ExampleColumnC</td><td style="white-space:nowrap"><span class="bf-cat-3" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Category 3</td><td class="bf-cell--info">Recommended</td><td class="bf-num">1.0</td><td>None</td><td style="white-space:nowrap">Placeholder note text</td><td>Placeholder</td><td class="bf-mono">example-source</td></tr>
+          <tr><td class="bf-mono">ExampleColumnD</td><td style="white-space:nowrap"><span class="bf-cat-8" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Other</td><td class="bf-cell--bad">Deprecated</td><td class="bf-num">1.0</td><td>None</td><td style="white-space:nowrap">Placeholder note text</td><td>Placeholder</td><td class="bf-mono">example-source</td></tr>
+          <tr><td class="bf-mono">ExampleColumnE</td><td style="white-space:nowrap"><span class="bf-cat-4" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bf-c)"></span> Category 4</td><td class="bf-cell--neutral">Not evaluated</td><td class="bf-num">1.1</td><td>None</td><td style="white-space:nowrap">Placeholder note text</td><td>Placeholder</td><td class="bf-mono">example-source</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bf-dark bf-panel" style="margin-top:24px">
+      <div class="bf-panel__head"><h2 class="bf-panel__title">Graph canvas (dark)</h2><span class="bf-status bf-status--info">Preview</span></div>
+      <div class="bf-panel__body">
+        <svg viewBox="0 0 600 180" role="img" aria-label="Five nodes in different categories joined by lines" style="width:100%;height:auto;display:block">
+          <g stroke="var(--bf-line)" stroke-width="2"><line x1="80" y1="90" x2="220" y2="40"/><line x1="80" y1="90" x2="220" y2="140"/><line x1="220" y1="40" x2="380" y2="90"/><line x1="220" y1="140" x2="380" y2="90"/><line x1="380" y1="90" x2="520" y2="90"/></g>
+          <circle class="bf-cat-1" cx="80" cy="90" r="18" fill="var(--bf-c)"/>
+          <circle class="bf-cat-3" cx="220" cy="40" r="14" fill="var(--bf-c)"/>
+          <circle class="bf-cat-5" cx="220" cy="140" r="14" fill="var(--bf-c)"/>
+          <circle class="bf-cat-4" cx="380" cy="90" r="16" fill="var(--bf-c)"/>
+          <circle class="bf-cat-7" cx="520" cy="90" r="12" fill="var(--bf-c)"/>
+        </svg>
+        <ul class="bf-key" style="margin-top:12px"><li class="bf-cat-1"><i></i>Category 1</li><li class="bf-cat-3"><i></i>Category 3</li><li class="bf-cat-4"><i></i>Category 4</li><li class="bf-cat-5"><i></i>Category 5</li><li class="bf-cat-7"><i></i>Category 7</li></ul>
+      </div>
+      <div class="bf-panel__foot">Dark panels use the same tokens; status and categorical colors stay legible.</div>
+    </div>
+  </div>
+</main>
+
+<aside class="bf-drawer bf-light" id="detail" aria-label="Details" role="dialog">
+  <div class="bf-drawer__head"><h2 class="bf-panel__title">ExampleColumnA</h2><button class="bf-btn bf-btn--sm bf-btn--ghost" type="button" data-bf-drawer-close>Close</button></div>
+  <div class="bf-drawer__body bf-prose">
+    <p>A drawer shows detail for one selected item without leaving the page. Press <kbd>Esc</kbd> to close it.</p>
+    <dl class="bf-meta"><div><dt>Level</dt><dd>Mandatory</dd></div><div><dt>Since</dt><dd>1.0</dd></div></dl>
+  </div>
+</aside>
+
+<footer class="bf-footer">
+  <div class="bf-wrap">
+    <p>Unofficial community project by Beau Nelford, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. The published specification at <a href="https://focus.finops.org">focus.finops.org</a> is authoritative.</p>
+    <p>Code, HTML, and JavaScript are licensed under MIT. Written documentation is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Product names and marks belong to their owners.</p>
+    <div class="bf-footer__row">
+      <a href="README.md">Design system docs</a>
+      <a href="https://github.com/beau-finopsorg/focus-tools/blob/main/DISCLAIMER.md">Disclaimer</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- bf doc template v1.1. Copy with bf.css and bf.js; see README.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doc template | beau-finopsorg (unofficial)</title>
+<meta name="description" content="The bf doc layer: prose, callouts, status chips, tables, and page navigation for long-form pages.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23c5f24a'/%3E%3Crect x='6' y='6' width='3' height='12' rx='1.5' fill='%230a0a0b'/%3E%3Crect x='10.5' y='9' width='3' height='9' rx='1.5' fill='%230a0a0b'/%3E%3Crect x='15' y='12' width='3' height='6' rx='1.5' fill='%230a0a0b'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('bf-js')</script>
+<link rel="stylesheet" href="bf.css">
+<script src="bf.js" defer></script>
+</head>
+<body>
+<a class="bf-skip" href="#main">Skip to content</a>
+
+<aside class="bf-notice" role="note" aria-label="Unofficial project notice">
+  <b>Unofficial community project.</b> A personal and community project by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. If a tool and the specification disagree, the specification is right.
+</aside>
+
+<header class="bf-nav bf-nav--compact">
+  <nav class="bf-wrap bf-nav__in" aria-label="Main">
+    <a class="bf-wordmark" href="./">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#c5f24a"/><rect x="6" y="6" width="3" height="12" rx="1.5" fill="#0a0a0b"/><rect x="10.5" y="9" width="3" height="9" rx="1.5" fill="#0a0a0b"/><rect x="15" y="12" width="3" height="6" rx="1.5" fill="#0a0a0b"/></svg>
+      <span class="bf-wordmark__name">repo-name</span> <span>unofficial</span>
+    </a>
+    <span class="bf-nav__title">Doc template</span>
+    <ul class="bf-nav__links">
+      <li class="bf-keep"><a href="doc.html">Doc</a></li>
+      <li class="bf-keep"><a href="tool.html">Tool</a></li>
+      <li><a href="./">Launch page</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="bf-light">
+<div class="bf-doc">
+
+  <details class="bf-sidenav" open>
+    <summary>Contents</summary>
+    <div class="bf-sidenav__body">
+      <label class="bf-sr" for="nav-filter">Filter pages</label>
+      <input class="bf-input" id="nav-filter" type="search" placeholder="Filter pages" style="width:100%">
+      <h2>Getting started</h2>
+      <ul>
+        <li><a href="#">Overview</a></li>
+        <li><a href="doc.html" aria-current="page">Doc template</a></li>
+        <li><a href="tool.html">Tool template</a></li>
+      </ul>
+      <h2>Components</h2>
+      <ul>
+        <li><a href="#prose">Prose</a></li>
+        <li><a href="#callouts">Callouts</a></li>
+        <li><a href="#status">Status</a></li>
+        <li><a href="#tables">Tables</a></li>
+        <li><a href="#blocks">Blocks</a></li>
+      </ul>
+    </div>
+  </details>
+
+  <main id="main" class="bf-doc__main">
+    <header class="bf-doc__head">
+      <nav class="bf-crumbs" aria-label="Breadcrumb">
+        <ol><li><a href="./">Design system</a></li><li><a href="#">Templates</a></li><li aria-current="page">Doc</li></ol>
+      </nav>
+      <span class="bf-eyebrow">Doc layer</span>
+      <h1 class="bf-doc__title">A page built for reading.</h1>
+      <p class="bf-lede">This template shows every doc component on one light page. Replace the copy, keep the structure.</p>
+      <dl class="bf-meta">
+        <div><dt>Version</dt><dd>1.1</dd></div>
+        <div><dt>Applies to</dt><dd>Reading pages</dd></div>
+        <div><dt>Status</dt><dd><span class="bf-status bf-status--ok bf-status--dot">Ready</span></dd></div>
+      </dl>
+    </header>
+
+
+    <article class="bf-prose">
+      <p>Prose is set at 17 pixels with a generous line height, at a measure of 760 pixels or less. Links use the section accent, <a href="#">like this one</a>. Inline code such as <code>.bf-prose</code> sits on a quiet tint. Footnote references look like this.<sup id="fnref-1"><a href="#fn-1">1</a></sup></p>
+      <p>Long strings wrap instead of widening the page: <a href="https://github.com/beau-finopsorg/bf-design-system/blob/main/README.md#8-migrating-an-existing-page">https://github.com/beau-finopsorg/bf-design-system/blob/main/README.md#8-migrating-an-existing-page</a> and <code>AnExtremelyLongIdentifierWithoutAnyNaturalBreakPointsAtAll</code>. Hover or focus <span class="bf-tip"><a href="#status">this term</a><span class="bf-tooltip" role="tooltip">A CSS-only tooltip. Hidden tooltips are display: none.</span></span> for a tooltip.</p>
+
+      <h2 id="prose">Prose</h2>
+      <p>Headings carry the structure. Use <code>h2</code> for sections and <code>h3</code> for subsections, in order, and give each an <code>id</code> so the on-this-page list can link to it.</p>
+      <h3 id="lists">Lists</h3>
+      <ul>
+        <li>Unordered items are for things without an order.</li>
+        <li>Keep items parallel.
+          <ul><li>Nested lists work too.</li></ul>
+        </li>
+      </ul>
+      <ol>
+        <li>Ordered items are for sequences.</li>
+        <li>Use <a href="#blocks">numbered steps</a> when each step needs a paragraph.</li>
+      </ol>
+      <blockquote><p>A blockquote holds quoted text, such as a requirement copied from a source. Cite the source next to it.</p></blockquote>
+      <pre><code>&lt;article class="bf-prose"&gt;
+  &lt;h2 id="prose"&gt;Prose&lt;/h2&gt;
+  &lt;p&gt;Body text.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+      <figure>
+        <svg viewBox="0 0 640 120" role="img" aria-label="Eight categorical colors as bars of decreasing height">
+          <g>
+            <rect class="bf-cat-1" x="0" y="10" width="64" height="110" rx="6" fill="var(--bf-c)"/>
+            <rect class="bf-cat-2" x="80" y="22" width="64" height="98" rx="6" fill="var(--bf-c)"/>
+            <rect class="bf-cat-3" x="160" y="34" width="64" height="86" rx="6" fill="var(--bf-c)"/>
+            <rect class="bf-cat-4" x="240" y="46" width="64" height="74" rx="6" fill="var(--bf-c)"/>
+            <rect class="bf-cat-5" x="320" y="58" width="64" height="62" rx="6" fill="var(--bf-c)"/>
+            <rect class="bf-cat-6" x="400" y="70" width="64" height="50" rx="6" fill="var(--bf-c)"/>
+            <rect class="bf-cat-7" x="480" y="82" width="64" height="38" rx="6" fill="var(--bf-c)"/>
+            <rect class="bf-cat-8" x="560" y="94" width="64" height="26" rx="6" fill="var(--bf-c)"/>
+          </g>
+        </svg>
+        <figcaption>Figure 1. Inline SVG uses the categorical marks through <code>.bf-cat-N</code> and <code>var(--bf-c)</code>.</figcaption>
+      </figure>
+      <dl>
+        <dt>Definition list term</dt>
+        <dd>A short definition, for glossaries.</dd>
+      </dl>
+      <p>Changes in a compare view use <ins>inserted text</ins> and <del>removed text</del>. Keys look like <kbd>Esc</kbd>.</p>
+      <hr>
+
+      <h2 id="callouts">Callouts</h2>
+      <div class="bf-callout bf-callout--note"><div class="bf-callout__body"><b class="bf-callout__title">Note</b><p>Context the reader needs but could skip.</p></div></div>
+      <div class="bf-callout bf-callout--warn"><div class="bf-callout__body"><b class="bf-callout__title">Caution</b><p>A limit, a caveat, or something that changed.</p><p>Callouts can hold more than one paragraph.</p></div></div>
+      <div class="bf-callout bf-callout--ok"><div class="bf-callout__body"><b class="bf-callout__title">Works</b><p>The good outcome, for before and after comparisons.</p></div></div>
+      <div class="bf-callout bf-callout--bad"><div class="bf-callout__body"><b class="bf-callout__title">Breaks</b><p>The failure case.</p></div></div>
+      <div class="bf-callout bf-callout--status"><span class="bf-badge">Updated</span><p><b>Status callout.</b> One dated announcement, with the v1.0 badge.</p></div>
+
+      <h2 id="status">Status chips and badges</h2>
+      <p><span class="bf-status bf-status--ok">Aligned</span> <span class="bf-status bf-status--warn">Partially aligned</span> <span class="bf-status bf-status--bad">Not yet aligned</span> <span class="bf-status bf-status--info">Preview</span> <span class="bf-status bf-status--neutral">Not evaluated</span></p>
+      <p><label class="bf-switch"><input type="checkbox" role="switch" checked><span>Switch</span></label></p>
+      <p><span class="bf-status bf-status--ok bf-status--dot">Ratified</span> <span class="bf-badge bf-badge--warn">Draft</span> <span class="bf-badge bf-badge--neutral">Archived</span></p>
+
+      <h2 id="tables">Tables</h2>
+      <p>A bare table in prose scrolls sideways on small screens.</p>
+      <table>
+        <thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td><code>--bf-ok-fg</code></td><td>#1c6e48</td><td>#5fd39b</td><td>Positive status text</td></tr>
+          <tr><td><code>--bf-warn-fg</code></td><td>#7f5600</td><td>#f0b443</td><td>Caution status text</td></tr>
+          <tr><td><code>--bf-bad-fg</code></td><td>#ac2f26</td><td>#ff8a7d</td><td>Negative status text</td></tr>
+        </tbody>
+      </table>
+      <p>For more control, use <code>.bf-table</code> inside <code>.bf-table-wrap</code>.</p>
+      <div class="bf-table-wrap">
+        <table class="bf-table bf-table--zebra">
+          <thead><tr><th>Item</th><th>Status</th><th class="bf-num">Count</th></tr></thead>
+          <tbody>
+            <tr><td>Doc components</td><td><span class="bf-status bf-status--ok">Ready</span></td><td class="bf-num">12</td></tr>
+            <tr><td>Tool components</td><td><span class="bf-status bf-status--ok">Ready</span></td><td class="bf-num">9</td></tr>
+            <tr><td>Chart helpers</td><td><span class="bf-status bf-status--warn">Partial</span></td><td class="bf-num">2</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="blocks">Blocks</h2>
+      <h3 id="kpis">KPI cards</h3>
+      <ul class="bf-kpis">
+        <li><span>Pages</span><b>48</b><small>Placeholder value</small></li>
+        <li><span>Sections</span><b>10</b><small>Placeholder value</small></li>
+        <li><span>Updated</span><b>Dec 2026</b><small>Placeholder value</small></li>
+        <li><span>Status</span><b style="font-size:1rem;margin-top:8px"><span class="bf-status bf-status--warn bf-status--wrap bf-status--dot">Partially aligned, pending review</span></b><small>Wrapping chip</small></li>
+      </ul>
+      <h3 id="steps">Steps</h3>
+      <ol class="bf-steps">
+        <li><b>Copy the files.</b> Put <code>bf.css</code> and <code>bf.js</code> in the page's repo.</li>
+        <li><b>Start from this template.</b> Keep the notice, nav, and footer.</li>
+        <li><b>Check it.</b> Run the checklist in the README.</li>
+      </ol>
+      <h3 id="split">Split</h3>
+      <div class="bf-split">
+        <div class="bf-callout bf-callout--bad"><div class="bf-callout__body"><b class="bf-callout__title">Before</b><p>Each page brings its own palette.</p></div></div>
+        <div class="bf-callout bf-callout--ok"><div class="bf-callout__body"><b class="bf-callout__title">After</b><p>Every page reads from the same tokens.</p></div></div>
+      </div>
+      <h3 id="panel">Panel</h3>
+      <div class="bf-panel">
+        <div class="bf-panel__head"><h4 class="bf-panel__title">Interactive example</h4>
+          <div class="bf-seg" data-bf-seg aria-label="Mode"><button type="button" aria-pressed="true">First</button><button type="button">Second</button><button type="button">Third</button></div>
+        </div>
+        <div class="bf-panel__body"><label class="bf-field"><span>Amount</span><input type="range" min="0" max="10" value="4"></label></div>
+        <div class="bf-panel__foot">A panel holds a small interactive model inside an article.</div>
+      </div>
+
+      <section class="bf-footnotes" aria-label="Footnotes">
+        <ol><li id="fn-1">Footnotes sit at the end of the article. <a href="#fnref-1" aria-label="Back to reference 1">&#8617;</a></li></ol>
+      </section>
+    </article>
+
+    <nav class="bf-pager" aria-label="Previous and next">
+      <a class="bf-pager__prev" href="./"><small>Previous</small><b>Launch page</b></a>
+      <a class="bf-pager__next" href="tool.html"><small>Next</small><b>Tool template</b></a>
+    </nav>
+  </main>
+
+  <nav class="bf-toc" aria-label="On this page">
+    <b>On this page</b>
+    <ol>
+      <li><a href="#prose">Prose</a><ol><li><a href="#lists">Lists</a></li></ol></li>
+      <li><a href="#callouts">Callouts</a></li>
+      <li><a href="#status">Status chips and badges</a></li>
+      <li><a href="#tables">Tables</a></li>
+      <li><a href="#blocks">Blocks</a><ol><li><a href="#kpis">KPI cards</a></li><li><a href="#steps">Steps</a></li><li><a href="#split">Split</a></li><li><a href="#panel">Panel</a></li></ol></li>
+    </ol>
+  </nav>
+
+</div>
+</div>
+
+<footer class="bf-footer">
+  <div class="bf-wrap">
+    <p>Unofficial community project by Beau Nelford, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. The published specification at <a href="https://focus.finops.org">focus.finops.org</a> is authoritative.</p>
+    <p>Code, HTML, and JavaScript are licensed under MIT. Written documentation is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Product names and marks belong to their owners.</p>
+    <div class="bf-footer__row">
+      <a href="README.md">Design system docs</a>
+      <a href="https://github.com/beau-finopsorg/focus-tools/blob/main/DISCLAIMER.md">Disclaimer</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
