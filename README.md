@@ -1,5 +1,11 @@
 # beau-finopsorg design system (bf), v1.1
 
+[![bf v1.1](https://img.shields.io/badge/bf-v1.1-c5f24a?labelColor=0a0a0b)](README.md)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-555)](LICENSE)
+[![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-555)](LICENSE-DOCS)
+[![Last commit](https://img.shields.io/github/last-commit/beau-finopsorg/bf-design-system)](https://github.com/beau-finopsorg/bf-design-system/commits/main)
+[![Open issues](https://img.shields.io/github/issues/beau-finopsorg/bf-design-system)](https://github.com/beau-finopsorg/bf-design-system/issues)
+
 This is the visual system for public pages in the `beau-finopsorg` GitHub repos. Hand this file to any agent or contributor who builds or restyles one of those pages. If this file and `bf.css` disagree, `bf.css` wins.
 
 This repo is the source of truth. Change the system here, then copy the files into each page's repo.
