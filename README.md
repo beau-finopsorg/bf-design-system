@@ -163,7 +163,7 @@ The nav is opaque dark chrome on every page, including pages whose `<body>` or f
 
 - The subnav is not sticky, so sticky offsets still use `--bf-nav-h`. Breadcrumbs inside a suite start at the site root, not the section.
 - Under 760 px, every suite link stays visible and the list scrolls sideways (the `bf-keep` rule does not apply), and bf.js scrolls the current link into view. The subnav does the same; under 480 px its aside is hidden.
-- In the FOCUS community sites, `beau-finopsorg.github.io/scripts/sync_nav.py` writes this markup; don't edit it by hand there.
+- In the FOCUS community sites, `beau-finopsorg.github.io/scripts/sync_chrome.py` writes this markup; don't edit it by hand there.
 
 ## 6. Doc layer (v1.1)
 
