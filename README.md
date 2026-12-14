@@ -1,6 +1,6 @@
-# beau-finopsorg design system (bf), v1.1
+# beau-finopsorg design system (bf), v1.2
 
-[![bf v1.1](https://img.shields.io/badge/bf-v1.1-c5f24a?labelColor=0a0a0b)](README.md)
+[![bf v1.2](https://img.shields.io/badge/bf-v1.2-c5f24a?labelColor=0a0a0b)](README.md)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-555)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-555)](LICENSE-DOCS)
 [![Last commit](https://img.shields.io/github/last-commit/beau-finopsorg/bf-design-system)](https://github.com/beau-finopsorg/bf-design-system/commits/main)
@@ -148,6 +148,22 @@ The nav is opaque dark chrome on every page, including pages whose `<body>` or f
 
 - **760 px and under:** only `li.bf-keep` links show. If they don't fit, they scroll sideways, and bf.js adds `.is-overflowing`, which fades the right edge. There is no fade when they fit.
 - **480 px and under:** only the first `li.bf-keep` shows, and it is never clipped. Put the one link a phone visitor needs first, usually the repo or the main tool, and mark later links `bf-keep` only if they should show between 481 and 760 px.
+
+**Suite nav (v1.2):** for sites that are sections of one larger site, such as the FOCUS community sites at https://beau-finopsorg.github.io/. Add `.bf-nav--suite` to the header. Its links are the sections, and `aria-current` marks the one you are in: `"page"` on the section's home, `"true"` inside it. The wordmark names the whole site and links to its root; put any words that can drop on narrow screens in `span.bf-wordmark__more` inside `.bf-wordmark__name`. Follow the header with a `nav.bf-subnav` for the section's own pages:
+
+```html
+<nav class="bf-subnav" aria-label="Tools">
+  <div class="bf-wrap bf-subnav__in">
+    <a class="bf-subnav__label" href="./">Tools</a>
+    <ul class="bf-subnav__links"><li><a href="maps.html" aria-current="page">Schema maps</a></li>...</ul>
+    <div class="bf-subnav__aside"><a href="https://github.com/...">GitHub</a></div>
+  </div>
+</nav>
+```
+
+- The subnav is not sticky, so sticky offsets still use `--bf-nav-h`. Breadcrumbs inside a suite start at the site root, not the section.
+- Under 760 px, every suite link stays visible and the list scrolls sideways (the `bf-keep` rule does not apply), and bf.js scrolls the current link into view. The subnav does the same; under 480 px its aside is hidden.
+- In the FOCUS community sites, `beau-finopsorg.github.io/scripts/sync_nav.py` writes this markup; don't edit it by hand there.
 
 ## 6. Doc layer (v1.1)
 
