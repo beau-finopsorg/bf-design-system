@@ -3,6 +3,7 @@
    v1.1 adds the doc layer (reading pages) and the tool layer (dense interactive pages).
    v1.2 adds the suite nav: sections of one site in the nav, the section's pages in .bf-subnav.
    v1.3 adds dark mode: light sections follow prefers-color-scheme; <html data-bf-theme="light|dark"> overrides it.
+   It also adds .bf-subnav__menu, a dropdown that groups related pages in the section row.
    Pair with bf.js for parallax, pinning, panning, and reveals.
    Source: github.com/beau-finopsorg/bf-design-system. Docs: README.md there. MIT license. */
 
@@ -317,6 +318,20 @@ code, kbd { font-family: var(--bf-mono); font-size: .92em; }
 .bf-subnav__links a:hover, .bf-subnav__aside a:hover, .bf-subnav__label:hover { color: var(--bf-snow); }
 .bf-subnav__links.is-overflowing { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
 .bf-subnav__aside { flex: none; margin-left: auto; }
+/* v1.3: a dropdown in the section row. A <details> after .bf-subnav__links, so the scrolling
+   list cannot clip its panel; bf.js closes it on Escape or an outside click. The summary takes
+   aria-current="true" when the current page is inside. */
+.bf-subnav__menu { position: relative; flex: none; }
+.bf-subnav__menu > summary { display: flex; align-items: center; gap: 7px; padding: 12px 0; color: var(--bf-snow-2); font-size: .8125rem; list-style: none; cursor: pointer; transition: color .2s; }
+.bf-subnav__menu > summary::-webkit-details-marker { display: none; }
+.bf-subnav__menu > summary::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.bf-subnav__menu[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.bf-subnav__menu > summary:hover, .bf-subnav__menu[open] > summary { color: var(--bf-snow); }
+.bf-subnav__menu > summary[aria-current] { color: var(--bf-snow); text-decoration: underline 2px var(--bf-signal); text-underline-offset: 7px; }
+.bf-subnav__panel { position: absolute; top: 100%; right: -10px; z-index: var(--bf-z-nav); min-width: 220px; margin: 0; padding: 6px; list-style: none; background: var(--bf-night); border-radius: var(--bf-r-sm); box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 18px 40px -12px rgba(0, 0, 0, .6); }
+.bf-subnav__panel a { display: block; padding: 9px 12px; border-radius: 7px; color: var(--bf-snow-2); text-decoration: none; }
+.bf-subnav__panel a:hover { background: rgba(255, 255, 255, .06); color: var(--bf-snow); }
+.bf-subnav__panel a[aria-current] { background: rgba(255, 255, 255, .08); color: var(--bf-snow); box-shadow: inset 2px 0 0 var(--bf-signal); }
 @media (max-width: 760px) {
   .bf-nav--suite .bf-nav__links li { display: block; }
   .bf-nav--suite .bf-nav__links { padding: 12px 0; }  /* a scrolling list clips vertically too; keep the underline */

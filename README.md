@@ -193,6 +193,7 @@ The nav is opaque dark chrome on every page, including pages whose `<body>` or f
 
 - The subnav is not sticky, so sticky offsets still use `--bf-nav-h`. Breadcrumbs inside a suite start at the site root, not the section.
 - Under 760 px, every suite link stays visible and the list scrolls sideways (the `bf-keep` rule does not apply), and bf.js scrolls the current link into view. The subnav does the same; under 480 px its aside is hidden.
+- To group related pages (v1.3), add a `details.bf-subnav__menu` after the list: `<details class="bf-subnav__menu"><summary>Labs</summary><ul class="bf-subnav__panel"><li><a href="...">...</a></li></ul></details>`. It sits outside `.bf-subnav__links` so the scrolling list cannot clip its panel. Give the summary `aria-current="true"` when the current page is inside. bf.js closes it on Escape, an outside click, or when another menu opens.
 - In the FOCUS community sites, `beau-finopsorg.github.io/scripts/sync_chrome.py` writes this markup; don't edit it by hand there.
 
 ## 6. Doc layer (v1.1)
