@@ -1,6 +1,6 @@
-# beau-finopsorg design system (bf), v1.2
+# beau-finopsorg design system (bf), v1.3
 
-[![bf v1.2](https://img.shields.io/badge/bf-v1.2-c5f24a?labelColor=0a0a0b)](README.md)
+[![bf v1.3](https://img.shields.io/badge/bf-v1.3-c5f24a?labelColor=0a0a0b)](README.md)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-555)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-555)](LICENSE-DOCS)
 [![Last commit](https://img.shields.io/github/last-commit/beau-finopsorg/bf-design-system)](https://github.com/beau-finopsorg/bf-design-system/commits/main)
@@ -65,7 +65,7 @@ Pages alternate dark and light full-width sections, the way a product launch pag
 
 Every section needs exactly one theme class: `.bf-dark`, `.bf-light`, or `.bf-alt`. Components read theme variables (`--bf-fg`, `--bf-fg-2`, `--bf-line`, `--bf-card`, `--bf-accent-fg`), so the same markup works on any theme.
 
-The light set of theme variables is also defined on `:root` (v1.1), so elements outside any section, such as JS-appended tooltips and panels, inherit working values, and scripts can read them with `getComputedStyle(document.documentElement)`. `:root` does not paint a background; only the section classes do.
+The light set of theme variables is also defined on `:root` (v1.1), so elements outside any section, such as JS-appended tooltips and panels, inherit working values, and scripts can read them with `getComputedStyle(document.documentElement)`. `:root` does not paint a background; only the section classes do. In dark mode (v1.3) `:root` carries the dark reading set instead; see **Dark mode** in section 4.
 
 ## 4. Tokens
 
@@ -110,6 +110,36 @@ Headlines are tight (negative letter spacing, line height near 1) and short. Pre
 | `--bf-z-skip` | 100 | `.bf-skip` |
 
 Spacing: `--bf-gutter` (16 to 40 px) on the sides, `--bf-section` (88 to 180 px) between sections, `--bf-wide` 1240 px maximum content width, `--bf-text` 760 px for reading. Radii: 10, 18, 28 px.
+
+**Dark mode (v1.3).** When the reader's system prefers dark, `.bf-light`, `.bf-alt`, and `:root` switch to a dark reading palette. `.bf-dark` sections, the notice, and the nav do not change, so heroes stay true black and reading sections become a lifted charcoal, and the page keeps its rhythm. Only theme variables change, so components need no dark-specific rules. Printing always uses the light palette.
+
+| Variable | Light | Dark | Contrast in dark |
+|---|---|---|---|
+| `--bf-bg` (`.bf-light`) | `#fbfbfa` | `#1a1b1e` | 1.15:1 against hero black |
+| `--bf-bg-alt` (`.bf-alt`, footer) | `#f2f2ef` | `#202125` | 1.07:1 against `--bf-bg` |
+| `--bf-card` | `#fff` | `#26272b` | 1.15:1 against `--bf-bg` |
+| `--bf-fg` | `#18181b` | `#e8e8e6` | 12.2:1 on card, 14.0:1 on bg |
+| `--bf-fg-2` | `#55555c` | `#a3a3a8` | 5.5:1 on controls, 5.9:1 on card |
+| `--bf-accent-fg` | moss | signal `#c5f24a` | 11.5:1 on card |
+| `--bf-btn-bg` / `--bf-btn-fg` | ink / white | signal / black | 15.2:1 |
+| `--bf-code-bg` | `#f0f0ec` | `#131417` | fg 15.0:1 |
+| `--bf-ctl-bg` | `#fff` | `#2c2d32` | fg 11.2:1 |
+| `--bf-ok`, `warn`, `bad`, `info`, `neutral` pairs | light tints | same pairs as `.bf-dark` | 6.0 to 6.8:1; neutral 4.7:1 |
+| `--bf-add-bg` / `--bf-del-bg` | `#d9f2c4` / `#fbdcd8` | `#2c3416` / `#421c1a` | fg 10.6:1 / 12.1:1 |
+| `--bf-tip-bg` | graphite | `#34353a` | Lifts tooltips off charcoal |
+| `--bf-media-bg` | `#fff` | `#fff` | Behind `.bf-frame` and `.bf-pan` images, which are authored on white |
+| `--bf-dark-edge` | none | 1 px white ring at 10% | Outlines a `.bf-tile.bf-dark` inside a light section |
+
+The categorical marks pass 3:1 on the dark card and background without change.
+
+To opt a page out, set `<html data-bf-theme="light">`. Use it for pages that cannot work in dark, such as print-faithful maps or diagrams with hard-coded light colors. `<html data-bf-theme="dark">` forces dark whatever the system says, so a future toggle only has to set that attribute. Page styles should read theme variables, not raw colors; a page-owned `#fff` background or `rgba(0, 0, 0, .1)` border will look wrong in dark. If a page needs its own dark values, redefine its variables under the same selectors `bf.css` uses:
+
+```css
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-bf-theme="light"]) { --my-tint: #2a2b30; }
+}
+:root[data-bf-theme="dark"] { --my-tint: #2a2b30; }
+```
 
 ## 5. Components
 
@@ -324,6 +354,7 @@ Limits: one pinned section per page, one hero field, and a parallax speed of 0.4
 - [ ] Doc and tool pages: side nav usable on phones, tables scroll inside their wrap, drawer closes with Escape
 - [ ] Nav at 390 px: wordmark and the first kept link both visible and unclipped, no fade unless the links overflow
 - [ ] Every `z-index` uses a `--bf-z-*` token; full-viewport tools still show the footer below the tool
+- [ ] Checked with the system in dark mode: no white panels, no dark text on charcoal, or the page sets `data-bf-theme="light"`
 
 ## Licenses
 
